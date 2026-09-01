@@ -9,6 +9,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AbonnementProController;
 use App\Http\Controllers\ForfaitController;
 use App\Http\Controllers\PromotionController;
+use App\Http\Controllers\ReductionCampaignController;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,6 +60,13 @@ Route::middleware(['auth', 'check.etablissement'])->group(function () {
     Route::post('/store-promotions', [PromotionController::class, 'store'])->name('promotion.store');
     Route::post('/update-promotions/{id}', [PromotionController::class, 'update'])->name('promotion.update');
     Route::delete('promotions/{id}', [PromotionController::class, 'destroy'])->name('promotion.destroy');
+
+    Route::get('/campagnes-de-reduction', [ReductionCampaignController::class, 'index'])->name('reduction-campaign.index');
+    Route::post('/campagnes-de-reduction', [ReductionCampaignController::class, 'store'])->name('reduction-campaign.store');
+    Route::post('/campagnes-de-reduction/verifier-carte', [ReductionCampaignController::class, 'verifyCard'])->name('reduction-campaign.verify-card');
+    Route::post('/campagnes-de-reduction/appliquer', [ReductionCampaignController::class, 'apply'])->name('reduction-campaign.apply');
+    Route::post('/campagnes-de-reduction/{id}', [ReductionCampaignController::class, 'update'])->whereNumber('id')->name('reduction-campaign.update');
+    Route::delete('/campagnes-de-reduction/{id}', [ReductionCampaignController::class, 'destroy'])->whereNumber('id')->name('reduction-campaign.destroy');
 
 });
 

@@ -12,5 +12,6 @@ return [
     'etablissement_cover_directory' => 'etablissement/cover',
     'article_image_directory' => 'articles/image',
     'promotion_image_directory' => 'promotions/image',
+    'reduction_campaign_image_directory' => 'reduction-campaigns/images',
     'annonce_image_directory' => 'images/annonce',
 ];

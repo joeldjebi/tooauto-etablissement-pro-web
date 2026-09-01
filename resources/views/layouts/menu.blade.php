@@ -31,6 +31,12 @@
                                             <span>Liste des promotions</span>
                                         </a>
                                     </li>
+                                    <li class="{{ $menu == "reduction-campaigns" ? 'active' : ''}}">
+                                        <a href="{{ route('reduction-campaign.index') }}">
+                                            <i data-feather="percent"></i>
+                                            <span>Campagnes de réduction</span>
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                             <li class="submenu-open">

@@ -159,10 +159,10 @@ class EtablissementController extends Controller
             ]);
 
             // Récupération du forfait "free" et création de l'abonnement
-            $forfaitFree = Forfait_pro::where('nom', 'Free')->first();
+            $forfaitFree = Forfait_pro::where('nom', 'POPULAIRE')->first();
             if (!$forfaitFree) {
                 session()->flash('type', 'alert-danger');
-                session()->flash('message', "Le forfait 'Free' est introuvable.");
+                session()->flash('message', "Le forfait 'POPULAIRE' est introuvable.");
                 return back();
             }
 
@@ -189,7 +189,7 @@ class EtablissementController extends Controller
             return back();
         }
     }
-    
+
 
     /**
      * Display the specified resource.
@@ -346,7 +346,7 @@ class EtablissementController extends Controller
             return back();
         }
     }
-    
+
 
 
     /**
