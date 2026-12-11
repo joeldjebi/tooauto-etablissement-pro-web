@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Promotion;
 use App\Models\Etablissement;
+use App\Services\PushNotificationService;
 use App\Services\WasabiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -105,7 +106,7 @@ class PromotionController extends Controller
         }
 
         // Si la validation réussit, on crée la promotion
-        Promotion::create([
+        $promotion = Promotion::create([
             'libelle' => $request->libelle,
             'mobile' => $request->mobile,
             'date_debut' => $request->date_debut,
@@ -116,6 +117,20 @@ class PromotionController extends Controller
             'etablissement_id' => $etablissement->id,
             'created_by' => auth()->id(), // Assurez-vous d'être connecté et que l'ID utilisateur est récupéré
         ]);
+
+        // USR-03 : notifier tous les usagers. L'envoi se fait après la réponse HTTP
+        // pour que le professionnel n'attende pas, et un échec n'annule pas la promotion.
+        $titre = 'Nouvelle promotion : ' . ($etablissement->name ?: 'Tooauto');
+        $message = $promotion->libelle;
+        $donnees = [
+            'type' => 'promotion',
+            'promotion_id' => $promotion->id,
+            'etablissement_id' => $etablissement->id,
+        ];
+
+        dispatch(function () use ($titre, $message, $donnees) {
+            app(PushNotificationService::class)->sendToAllUsagers($titre, $message, $donnees);
+        })->afterResponse();
 
         session()->flash('type', 'alert-success');
         session()->flash('message', "Promotion créé avec succès.");
